@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-23",
+  "projects": [
+    {
+      "id": "arena",
+      "name": "Heroes V Arena",
+      "versions": [
+        {
+          "version": "3.2.6",
+          "language": "PL",
+          "package": {
+            "name": "Arena_3.2.6_PL.7z",
+            "size": 94563436,
+            "sha256": "7812c1bd77aac497bfdd9d955c8e5ff8ea74cb7b1e6d62549c5ac406ccdd1aea",
+            "url": "https://github.com/sylwki-stary/Arena-Downloader-Test/releases/download/v3.2.6/Arena_3.2.6_PL.7z"
+          },
+          "files": [
+            {
+              "role": "map",
+              "required": true,
+              "name": "Arena_3_2_6_PL.h5m",
+              "size": 107104908,
+              "sha256": "fa9a193c3989a67c48f75f02bd12758a984a31ec817345e53207cf225d211fb6"
+            },
+            {
+              "role": "exe",
+              "required": true,
+              "name": "Arena3.exe",
+              "size": 12554240,
+              "sha256": "fb8221ab129cefbbcbd2236969a43d1478fe85a92aad78c794ad55da84978581"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_Arena_3.2.6_PL.exe",
+              "size": 9177915,
+              "sha256": "1ed9d3133cdc9cf7a0c5304331a250684ef12aba9591948c53e6460e21eb1afb"
+            }
+          ]
+        },
+        {
+          "version": "3.2.5",
+          "language": "ENG",
+          "package": {
+            "name": "Arena_3_2_5_ENG.7z",
+            "size": 79691177,
+            "sha256": "e8f9a65c03f772b193d388a036e88668f14065a284523372c917fb68b7bdf0e8",
+            "url": "https://github.com/sylwki-stary/Arena-Downloader-Test/releases/download/v3.2.5_ENG/Arena_3_2_5_ENG.7z"
+          },
+          "files": [
+            {
+              "role": "map",
+              "required": true,
+              "name": "Arena_3_2_5_ENG.h5m",
+              "size": 86703635,
+              "sha256": "807be22e4a4082731ef1cf48b886f965adf831537b3f7973c479d23b104563c4"
+            },
+            {
+              "role": "exe",
+              "required": true,
+              "name": "Arena3.exe",
+              "size": 12554240,
+              "sha256": "fb8221ab129cefbbcbd2236969a43d1478fe85a92aad78c794ad55da84978581"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_Arena_3.2.5_ENG.exe",
+              "size": 9175507,
+              "sha256": "dd23cac7f4892891a8a4dc1f162426e96ebd8795bab099a89ecce0ecf14b9e1d"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: Dodaj wersję projektu
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Id projektu, np. arena"
+        required: true
+        default: arena
+      name:
+        description: "Nazwa projektu (tylko przy nowym projekcie)"
+      version:
+        description: "Wersja, np. 3.2.7"
+        required: true
+      language:
+        description: "Język"
+        type: choice
+        options: [PL, ENG, MULTI]
+        required: true
+      url:
+        description: "Bezpośredni adres paczki (https)"
+        required: true
+      replace:
+        description: "Zastąp istniejący wpis tej wersji"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: add-version
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install py7zr==1.1.4
+      - name: Policz sumy i dopisz wersję
+        env:
+          PROJECT: ${{ inputs.project }}
+          NAME: ${{ inputs.name }}
+          VERSION: ${{ inputs.version }}
+          LANGUAGE: ${{ inputs.language }}
+          URL: ${{ inputs.url }}
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          args=(--project "$PROJECT" --version "$VERSION" --language "$LANGUAGE" --url "$URL")
+          if [ -n "$NAME" ]; then args+=(--name "$NAME"); fi
+          if [ "$REPLACE" = "true" ]; then args+=(--replace); fi
+          python tools/catalog.py add "${args[@]}"
+          python tools/catalog.py check
+      - name: Zapisz zmianę
+        env:
+          TITLE: ${{ inputs.project }} ${{ inputs.version }} ${{ inputs.language }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects.json
+          git commit -m "Katalog: $TITLE"
+          git push
