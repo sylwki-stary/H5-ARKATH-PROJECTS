@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "projects": [
     {
       "id": "arena",
@@ -13,7 +13,7 @@
             "name": "Arena_3.2.6_PL.7z",
             "size": 94563436,
             "sha256": "7812c1bd77aac497bfdd9d955c8e5ff8ea74cb7b1e6d62549c5ac406ccdd1aea",
-            "url": "https://github.com/sylwki-stary/Arena-Downloader-Test/releases/download/v3.2.6/Arena_3.2.6_PL.7z"
+            "url": "https://github.com/Heroes-5-Arena/ARENA_RELEASE_PL/releases/download/3.2.6/Arena_3.2.6_PL.7z"
           },
           "files": [
             {
