@@ -1,11 +1,51 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "projects": [
     {
       "id": "arena",
       "name": "Heroes V Arena",
       "versions": [
+        {
+          "version": "3.2.7",
+          "language": "PL",
+          "package": {
+            "name": "Arena_3.2.7_PL.7z",
+            "size": 121350087,
+            "sha256": "67651d4224be71049807d2e1d6135feadd3112173142b5a66e305613517671f2",
+            "url": "https://github.com/Heroes-5-Arena/ARENA_RELEASE_PL/releases/download/3.2.7/Arena_3.2.7_PL.7z"
+          },
+          "files": [
+            {
+              "role": "map",
+              "required": true,
+              "name": "Arena_3_2_7_PL.h5m",
+              "size": 113005014,
+              "sha256": "3c3ba85900eda402e514b5895c9b330e47bfc5ca1f76ce8d342e64d6fa762a20"
+            },
+            {
+              "role": "exe",
+              "required": true,
+              "name": "Arena3.exe",
+              "size": 12559360,
+              "sha256": "1260dee4dda6b9fdaca311f95ecda663eb717a24df40afd42cf2d85aa960915d"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_3.2.7.exe",
+              "size": 11582827,
+              "sha256": "594604e46e3166b8071023b24128aa332f968bb320e1a4f86f93467ef94c5607"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_3.2.7_SnapeMode.exe",
+              "size": 11582860,
+              "sha256": "ae501f5fd3bc1625d96c451b89699ba7f9cf85d850879ebf47f83ff67b88e117"
+            }
+          ]
+        },
         {
           "version": "3.2.6",
           "language": "PL",
