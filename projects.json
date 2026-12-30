@@ -1,11 +1,51 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "projects": [
     {
       "id": "arena",
       "name": "Heroes V Arena",
       "versions": [
+        {
+          "version": "3.3",
+          "language": "PL",
+          "package": {
+            "name": "Arena_3.3.7z",
+            "size": 121600730,
+            "sha256": "1da88c348bf0b5222c6304b93443f3d0042dc0601d0924cffbe8c56e4c5c7310",
+            "url": "https://github.com/Heroes-5-Arena/ARENA_RELEASE_PL/releases/download/3.3/Arena_3.3.7z"
+          },
+          "files": [
+            {
+              "role": "map",
+              "required": true,
+              "name": "Arena_3_3_PL.h5m",
+              "size": 113114298,
+              "sha256": "c63682727f2eb2ff8121465cf401bbe3538b6c4d870990f242d39c7da46071f6"
+            },
+            {
+              "role": "exe",
+              "required": true,
+              "name": "Arena3.exe",
+              "size": 12559360,
+              "sha256": "7123e59f30a75763ff43d618a0bf4f9a5912c34ad71199257c9089502dc95b0e"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_3.3.exe",
+              "size": 11582975,
+              "sha256": "22d33ca6311d18268fde89e01dcb23b006752e80941f61afd3a862a4fd0af4fa"
+            },
+            {
+              "role": "tool",
+              "required": false,
+              "name": "Skillwheel_3.3_Dark.exe",
+              "size": 11582990,
+              "sha256": "b028cd75d79cd17d4635ba378345e15f5557de03094f2970e8480cd655832975"
+            }
+          ]
+        },
         {
           "version": "3.2.7",
           "language": "PL",
