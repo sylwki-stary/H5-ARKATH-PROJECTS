@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "projects": [
     {
       "id": "arena",
@@ -43,6 +43,13 @@
               "name": "Skillwheel_3.3_Dark.exe",
               "size": 11582990,
               "sha256": "b028cd75d79cd17d4635ba378345e15f5557de03094f2970e8480cd655832975"
+            },
+            {
+              "role": "changelog",
+              "required": false,
+              "name": "Changelog_3.3.html",
+              "size": 20574720,
+              "sha256": "afcd978bdef35a96980b3760560366ef7fe3d09be9b874549d2c348255c17e03"
             }
           ]
         },
@@ -83,6 +90,13 @@
               "name": "Skillwheel_3.2.7_SnapeMode.exe",
               "size": 11582860,
               "sha256": "ae501f5fd3bc1625d96c451b89699ba7f9cf85d850879ebf47f83ff67b88e117"
+            },
+            {
+              "role": "changelog",
+              "required": false,
+              "name": "Changelog Arena-3.2.7.html",
+              "size": 20876067,
+              "sha256": "23d9e45f0e83b4d961000e3361f7d9cb2af1abc03bafc934a91c3e7d3574c057"
             }
           ]
         },

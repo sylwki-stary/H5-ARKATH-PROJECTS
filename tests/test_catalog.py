@@ -51,15 +51,26 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(change), self.assertRaises(catalog.CatalogError):
                 catalog.add(data, "arena", "Arena", bad)
 
+    def test_required_changelog_is_rejected(self):
+        for required in (False, True):
+            data, item = empty(), entry("3.3", "a")
+            item["files"].append({"role": "changelog", "required": required, "name": "Changelog.html", "size": 1, "sha256": "b" * 64})
+            if required:
+                with self.assertRaises(catalog.CatalogError):
+                    catalog.add(data, "arena", "Arena", item)
+            else:
+                catalog.add(data, "arena", "Arena", item)
+
     def test_inventory_assigns_roles(self):
         with tempfile.TemporaryDirectory() as folder:
             work = pathlib.Path(folder)
             package = work / "package"
             with zipfile.ZipFile(package, "w") as archive:
-                for name in ("Maps/Arena.h5m", "bin/Arena3.exe", "Skillwheel_Arena.exe", "readme.txt"):
+                for name in ("Maps/Arena.h5m", "bin/Arena3.exe", "Skillwheel_Arena.exe", "Changelog_3.3.html", "readme.txt"):
                     archive.writestr(name, name)
             files = catalog.inventory(package, "Arena.zip", work)
-        self.assertEqual([("map", True, "Arena.h5m"), ("exe", True, "Arena3.exe"), ("tool", False, "Skillwheel_Arena.exe")],
+        self.assertEqual([("map", True, "Arena.h5m"), ("exe", True, "Arena3.exe"), ("tool", False, "Skillwheel_Arena.exe"),
+                          ("changelog", False, "Changelog_3.3.html")],
                          [(f["role"], f["required"], f["name"]) for f in files])
 
 

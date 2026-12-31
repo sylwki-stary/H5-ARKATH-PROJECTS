@@ -23,7 +23,8 @@ import zipfile
 CATALOG = pathlib.Path(__file__).resolve().parent.parent / "projects.json"
 SCHEMA_VERSION = 1
 MAX_CATALOG_BYTES = 4 * 1024 * 1024
-ROLES = ("map", "mod", "exe", "tool")
+ROLES = ("map", "mod", "exe", "tool", "changelog")
+EXTRAS = ("tool", "changelog")  # Dodatki do wyboru: nie decydują o rozpoznaniu wersji.
 LANGUAGES = ("PL", "ENG", "MULTI")
 SHA = re.compile(r"[0-9a-f]{64}")
 PROJECT_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -46,6 +47,9 @@ def role_of(name):
         return "mod"
     if ext == "exe":
         return "tool" if any(word in stem for word in TOOL_NAMES) else "exe"
+    # Ta sama zasada co ProjectPackageInspector.IsChangelog w ARKATH.
+    if ext in ("html", "htm", "pdf", "txt") and "changelog" in stem:
+        return "changelog"
     return None
 
 
@@ -126,6 +130,8 @@ def validate_files(files, where):
         expect(is_text(name, 180) and not re.search(r'[\\/:*?"<>|]', name), f"{where}: niepoprawna nazwa pliku {name!r}")
         expect(item["role"] in ROLES, f"{where}: {name}: nieznana rola")
         expect(type(item["required"]) is bool, f"{where}: {name}: required musi być true albo false")
+        # ARKATH 0.6.3 pomija nieznaną rolę tylko przy pliku niewymaganym; wymagany changelog odrzuciłby mu cały katalog.
+        expect(item["role"] != "changelog" or not item["required"], f"{where}: {name}: changelog nie może być wymagany")
         validate_hash(item, f"{where}: {name}")
         expect(name.lower() not in names and item["sha256"] not in hashes, f"{where}: powtórzony plik {name}")
         names.add(name.lower())
@@ -160,7 +166,7 @@ def inventory(package, name, work):
         if role is None:
             print(f"pominięty: {file_name}")
             continue
-        files.append({"role": role, "required": role != "tool", "name": file_name, "size": path.stat().st_size,
+        files.append({"role": role, "required": role not in EXTRAS, "name": file_name, "size": path.stat().st_size,
                       "sha256": sha256(path)})
     executables = [f["name"] for f in files if f["role"] == "exe"]
     expect(len(executables) <= 1, "więcej niż jeden EXE gry, popraw role ręcznie: " + ", ".join(executables))
