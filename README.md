@@ -25,5 +25,6 @@ Obsługiwane paczki: ZIP, 7z oraz pojedyncze pliki H5M, H5U i PAK. Paczkę z dys
 | `mod` | H5U albo PAK | tak |
 | `exe` | EXE gry | tak |
 | `tool` | dodatek, np. Skillwheel | nie |
+| `changelog` | lista zmian (HTML, PDF albo TXT z „changelog” w nazwie) | nie |
 
 Plik rozpoznaje się po `sha256`, a nie po nazwie. Wersję wyznacza komplet wymaganych plików: Arena 3.2.5 ENG i 3.2.6 PL mają ten sam `Arena3.exe`, różni je mapa. Dlatego dwie wersje nie mogą mieć identycznego kompletu.
